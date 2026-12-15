@@ -1,0 +1,4 @@
+M25 Nikon/Leica Microscope Objective Case by aidanmoore on Thingiverse: https://www.thingiverse.com/thing:5395489
+
+Summary:
+This is a M25 X 0.75 case for a Nikon or Leica size microscope objective. The lid was scaled by 2% from the original M25 spec in order to allow an easy fit for both objective and case. If the lid is too tight or loose for your print material you can scale the lid either way.Printed with both PLA and PETG with good results. The Overture PETG "transparent" body is translucent no matter what print settings are used. May get better with a spiralize or vase mode partial printing. 
