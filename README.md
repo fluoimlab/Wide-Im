@@ -15,14 +15,14 @@ _Fluorescence Imaging Laboratory, Kyiv, Ukraine_
 
 __Leica DM RXA2 frame__
 
-#  Overview
+###  Overview
 
-| Parameter                   | Value                                          |
-| --------------------------- | ---------------------------------------------- |
-| Objectives                  | 10X 0.4, 20X 0.7, 40X 1.25, 63X 1.4            |
-| Excitation wavelengths      | 405 nm, 488 nm, 540 nm                         |
-| Leica emission filter cubes | A (UV/Blue), I3 (Blue/Green), N2.1 (Green/Red) |
-| Monochrome camera           | PointGrey Grasshopper 3 (GS3-U3-23S6M-C)       |
+| Parameter                   | Value                                                        |
+| --------------------------- | ------------------------------------------------------------ |
+| Objectives                  | 10X 0.4 (dry), 20X 0.7 (water), 40X 1.25 (oil), 63X 1.4 (oil) |
+| Excitation wavelengths      | 405 nm, 488 nm, 540 nm                                       |
+| Leica emission filter cubes | A (UV/Blue), I3 (Blue/Green), N2.1 (Green/Red)               |
+| Monochrome camera           | Basler Ace 2R Pro (a2A5320-23umPRO)                          |
 
 # Dateailed parameters
 ## Objectives
@@ -34,6 +34,10 @@ __Leica DM RXA2 frame__
 | HCX PL APO 63x/1.40-0.60 OIL ∞/0.17/E (CS, λ blue) | 63X | 1.40–0.60 | Oil | 0.10 mm | 0,17 mm | E | 11506192 |
 
 ## Illumination
+
+> [!IMPORTANT]
+>
+> The spectra are approximate, based on available spectra for similar models (Lumencore Aura II/Spectra III)
 
 |Ch. name| Installed filters mid **λ** | Typical dyes |
 |:-:|:-:|:-:|
@@ -48,11 +52,13 @@ __Leica DM RXA2 frame__
 
 __Lumencor Lynx ligth engine spectral output__
 
-> [!IMPORTANT]
->
-> The spectra are approximate, based on available spectra for similar models (Lumencore Aura II/Spectra III)
-
 ## Detection
+
+> [!WARNING]
+>
+> Currently, there is no set of filters suitable for the red excitation channel
+> 
+
 | Cube | Excitation range | Excitation filter | Dichroic mirror | Emission filter | ID | Typical dyes |
 |---|---|---|---|---|---|---|
 | A | UV | BP 340–380 (≈360/40) | 400 | LP 425 | 11513873 | DAPI, Hoechst |
@@ -65,36 +71,42 @@ __Lumencor Lynx ligth engine spectral output__
 |  I3  | <img src="pic/spec_i3.png" width="700"> |
 | N2.1 | <img src="pic/spec_n21.png" width="700"> |
 
-> [!WARNING]
->
-> Currently, there is no set of filters suitable for the red excitation channel
-> 
 # Design notes
 
 ## Camera
-| Model           | PointGrey/FLIR Grasshopper 3 |
-| --------------- | ---------------------------- |
-| ID              | GS3-U3-23S6M-C               |
-| Sensor          | Sony IMX174 (CMOS)           |
-| Sensor size     | 11.25x7.03 mm (1/1.2")       |
-| Sensor diagonal | 13.4 mm                      |
-| Pixels (HxV)    | 1920x1200 (2.3 Mpx)          |
-| Pixel size      | 5.86x5.85 μm                 |
-| Frame rate      | up to 162 fps                |
+| Model           | Basler Ace 2R Pro    |
+| --------------- | -------------------- |
+| ID              | a2A5320-23umPRO      |
+| Sensor          | Sony IMX542 (CMOS)   |
+| Sensor size     | 14.58x8.31 mm (1.1") |
+| Sensor diagonal | 16.78 mm             |
+| Pixels (HxV)    | 5320x3032 (16.1 Mpx) |
+| Pixel size      | 2.74x2.74 μm         |
+| Frame rate      | up to 24 fps         |
 
-__Grasshopper 3 GPIO pinout__
+### GPIO configuration
+Pylon Viewer v26.* camera parameters, category __Digital I/O Control__:
+
+- __Line Selector:__ Line 2
+- __Line Inverter:__ not selected
+- __Line Mode:__ Output
+- __Line Source:__ Exposure Active
+
+__Basler Ace 2R Pro GPIO pinout__
 <p align="center">
-<img src="pic/GPIO_GS3.png" width="700"></a>
+<img src="pic/GPIO_Ace2R.png" width="500"></a>
 </p>
+
 
 ## Light engine
 Lumencor Lynx (__Lynx 4-GEH-FA__, serial No. 7918, power supply 24V / 1.7A DC) - 4 colour OEM modification of the Lumencor Aura II/Spectra.
 
 ### Light path
-<img src="pic/Lynx_light_path.jpg" style="zoom:50%;" />
+<img src="pic/Lynx_light_path.jpg" style="zoom:20%;" />
 
-Top filter - 390-475-632 (11-1083)
-Bottom filter - 542/33-25
+__Top filter__ - 390-475-632 (11-1083)
+__Bottom filter__ - 542/33-25
+__Dichroic mirror__ - unidentified
 
 ### Wavelength
 |Ch. name| Installed filters mid **λ** | Lynx DB15 IN | Approx. power at the Olympus U-LLG150 output |
@@ -110,7 +122,7 @@ Bottom filter - 542/33-25
 
 
 ### TTL trigger IN
-<img src="pic/Aura_DB-15_trigger_IN.png" style="zoom:90%;" />
+<img src="pic/Aura_DB-15_trigger_IN.png" style="zoom:70%;" />
 
 > [!NOTE]
 >
@@ -121,7 +133,7 @@ Sync with [Arduino](https://micro-manager.org/Arduino).
 
 - Bauderate: 57600
 - Responce timeout: 2000 ms
-- Trigger: Arduino pin 2 - camera GPIO output pin 2 (white)
+- Trigger: Arduino pin 2 -> camera GPIO pin 4
 
 ### ArduMM digital IO
 
@@ -133,13 +145,14 @@ Sync with [Arduino](https://micro-manager.org/Arduino).
 |  11  |  3   |        8         | Red | 1  |
 
 ## Micromanager configuration
-All control is provided with [Micro-Manager](https://micro-manager.org/) and [pymmcore-plus](https://pymmcore-plus.github.io/pymmcore-plus/) library with [napari-micromanager](https://pymmcore-plus.github.io/napari-micromanager/) GUI.
+All control is provided with [Micro-Manager](https://micro-manager.org/) and [pymmcore-plus](https://pymmcore-plus.github.io/pymmcore-plus/) library with [pymmcore-gui](https://github.com/pymmcore-plus/pymmcore-gui) GUI.
 
 __Configuration__
-| Component    | Desctiption            | Micro-manager adapter                                        | Port    | Note                                 |
+| Component    | Desctiption            | Vesrsion/link                           | Port    | Note                                 |
 | ------------ | ---------------------- | ------------------------------------------------------------ | ------- | ------------------------------------ |
+| MM Core | Micromanager version |  | - |  |
 | Frame        | Leica DMI series        | [Leica DMI](https://micro-manager.org/LeicaDMI)                                                           | ???     |                                      |
-| Camera       | FLIR Grasshopper3 USB3 | [Point Grey Research](https://micro-manager.org/Point_Grey_Research) | USB 3.0 |                                      |
-| Ligth engine | Laser control wtih TTL | [Arduino](https://micro-manager.org/Arduino)                 | ???     | Change ArduMM version in sketch to 2 |
+| Camera       | Custom updated Basler device adapter | BaslerPylonModern | USB 3.0 | Pylon version >26.0, device adapter avaliable in `hardware/basler` |
+| Ligth engine | Laser control wtih TTL | [Arduino](https://micro-manager.org/Arduino)                 | ???     | Change ArduMM version in sketch to 2, sketch avaliable in `hardware/arduino` |
 # License 
 This open-source project is released under the CERN Open Hardware License. Our aims are to promote open scientific hardware development and to share our engineering solutions.
