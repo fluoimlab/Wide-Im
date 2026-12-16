@@ -10,8 +10,9 @@ _Fluorescence Imaging Laboratory, Kyiv, Ukraine_
 > Imaging setup is currently under development
 
 <p align="center">
-<img src="pic/frame_0.jpeg" width="500"></a>
+<img src="pic/frame_1.jpeg" width="500"></a>
 </p>
+
 
 __Leica DM RXA2 frame__
 
@@ -43,7 +44,7 @@ __Leica DM RXA2 frame__
 |:-:|:-:|:-:|
 |Violet/DAPI|390 nm|DAPI, Hoechst|
 |Cyan/GFP  |475 nm|FITC, GFP, Alexa 488|
-|Green/Cy3 |542 nm|TRITC, RFP/mCherry, Alexa 555|
+|Green/Cy3 |542 nm|TRITC, RFP, Alexa 555|
 |Red/Cy5   |632 nm|Alexa 633|
 
 <p align="center">
