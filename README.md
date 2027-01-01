@@ -10,8 +10,9 @@ _Fluorescence Imaging Laboratory, Kyiv, Ukraine_
 > Imaging setup is currently under development
 
 <p align="center">
-<img src="pic/frame_1.jpeg" width="500"></a>
+<img src="pic/frame_3.jpeg" width="500"></a>
 </p>
+
 
 
 __Leica DM RXA2 frame__
@@ -20,19 +21,19 @@ __Leica DM RXA2 frame__
 
 | Parameter                   | Value                                                        |
 | --------------------------- | ------------------------------------------------------------ |
-| Objectives                  | 10X 0.4 (dry), 20X 0.7 (water), 40X 1.25 (oil), 63X 1.4 (oil) |
+| Objectives                  | 10X 0.4 (dry), 20X 0.7 (water/gly./oil), 40X 1.25 (oil), 63X 1.4 (oil) |
 | Excitation wavelengths      | 405 nm, 488 nm, 540 nm                                       |
 | Leica emission filter cubes | A (UV/Blue), I3 (Blue/Green), N2.1 (Green/Red)               |
-| Monochrome camera           | Basler Ace 2R Pro (a2A5320-23umPRO)                          |
+| Monochrome camera           | Basler Ace 2R Pro (16.1 Mpx)                                 |
 
 # Dateailed parameters
 ## Objectives
-| Designation | Mag. | NA | Immersion | Working distance | Coverglass | DIC-prism | ID |
+| Designation | Mag. | NA | px size (bin 1) | Immersion | Working distance | Coverglass | P/N |
 |---|---|---|---|---|---|---|---|
-| HC PL APO 10x/0.40 CS ∞/0.17/A | 10X | 0.40 | Dry | 2.20 mm | 0,17 mm | A | 11506511 |
-| HC PL APO 20x/0.70 IMM CORR (CS, λ blue) | 20X | 0.70 | Water, glycerol, oil | 0.26 mm | Universal | C | 11506191 |
-| HCX PL APO 40x/1.25-0.75 OIL CS ∞/0.17/E | 40X | 1.25–0.75 | Oil | 0.10 mm | 0,17 мм | E | 11506179 |
-| HCX PL APO 63x/1.40-0.60 OIL ∞/0.17/E (CS, λ blue) | 63X | 1.40–0.60 | Oil | 0.10 mm | 0,17 mm | E | 11506192 |
+| HC PL APO 10x/0.40 CS ∞/0.17/A | 10X | 0.40 | 0.274 μm/px | Dry | 2.20 mm | 0,17 mm | 11506511 |
+| HC PL APO 20x/0.70 IMM CORR (CS, λ blue) | 20X | 0.70 | 0.137 μm/px | Water, glycerol, oil | 0.26 mm | Universal | 11506191 |
+| HCX PL APO 40x/1.25-0.75 OIL CS ∞/0.17/E | 40X | 1.25–0.75 | 0.069 μm/px | Oil | 0.10 mm | 0,17 мм | 11506179 |
+| HCX PL APO 63x/1.40-0.60 OIL ∞/0.17/E (CS, λ blue) | 63X | 1.40–0.60 | 0.044 μm/px | Oil | 0.10 mm | 0,17 mm | 11506192 |
 
 ## Illumination
 
@@ -42,7 +43,7 @@ __Leica DM RXA2 frame__
 
 |Ch. name| Installed filters mid **λ** | Typical dyes |
 |:-:|:-:|:-:|
-|Violet/DAPI|390 nm|DAPI, Hoechst|
+|Violet/DAPI|390 nm|DAPI, Hoechst, BFP|
 |Cyan/GFP  |475 nm|FITC, GFP, Alexa 488|
 |Green/Cy3 |542 nm|TRITC, RFP, Alexa 555|
 |Red/Cy5   |632 nm|Alexa 633|
@@ -57,10 +58,10 @@ __Lumencor Lynx ligth engine spectral output__
 
 > [!WARNING]
 >
-> Currently, there is no set of filters suitable for the red excitation channel
+> Currently, there is no set of filters suitable for the red excitation channel (Leica __Y5__ or __CY5__ filter cubes) and cube A is not optimal for Lynx viloet line.
 > 
 
-| Cube | Excitation range | Excitation filter | Dichroic mirror | Emission filter | ID | Typical dyes |
+| Cube | Excitation range | Excitation filter | Dichroic mirror | Emission filter | P/N | Typical dyes |
 |---|---|---|---|---|---|---|
 | A | UV | BP 340–380 (≈360/40) | 400 | LP 425 | 11513873 | DAPI, Hoechst |
 | I3 | blue | BP 450–490 (≈470/40) | 510 | LP 515 | 11513878 | FITC, GFP, Alexa 488 |
@@ -83,6 +84,7 @@ __Lumencor Lynx ligth engine spectral output__
 | Sensor diagonal | 16.78 mm             |
 | Pixels (HxV)    | 5320x3032 (16.1 Mpx) |
 | Pixel size      | 2.74x2.74 μm         |
+| Bit depth       | 8 bit/12 bit         |
 | Frame rate      | up to 24 fps         |
 
 ### GPIO configuration
@@ -110,6 +112,10 @@ __Bottom filter__ - 542/33-25
 __Dichroic mirror__ - unidentified
 
 ### Wavelength
+> [!NOTE]
+>
+> It's estimated channels wavelength, exact filters parameters are unknown.
+
 |Ch. name| Installed filters mid **λ** | Lynx DB15 IN | Approx. power at the Olympus U-LLG150 output |
 |:-:|:-:|:-:|:-:|
 |Violet (405 nm)|390 nm|3|24 mW|
@@ -117,33 +123,28 @@ __Dichroic mirror__ - unidentified
 |Green (540 nm) |542 nm|2|12 mW|
 |Red (640 nm)   |632 nm|1|14 mW|
 
-> [!NOTE]
->
-> It's estimated channels wavelength, exact filters parameters are unknown
-
-
 ### TTL trigger IN
-<img src="pic/Aura_DB-15_trigger_IN.png" style="zoom:70%;" />
-
 > [!NOTE]
 >
-> Lynx's DB15M pin-out is the same with Lumencor Aura II
+> Lynx's DB15M pin-out is the same with Lumencor Aura II and with standart VGA distlay cables.
+
+<img src="pic/Aura_DB-15_trigger_IN.png" style="zoom:70%;" />
 
 ## Sync
 Sync with [Arduino](https://micro-manager.org/Arduino).
 
 - Bauderate: 57600
 - Responce timeout: 2000 ms
-- Trigger: Arduino pin 2 -> camera GPIO pin 4
+- Trigger: Arduino pin 2 -> camera GPIO pin 4 or _auto shutter on_
 
 ### ArduMM digital IO
 
-| Pin | Bit  | Decimal Value ON | Use  | Lynx Pin |
-| :--- | :--- | :--------------- | :--- | ---- |
-|  8   |  0   |        1         | Violet | 3 |
-|  9   |  1   |        2         | Cyan | 12 |
-|  10  |  2   |        4         | Green | 2 |
-|  11  |  3   |        8         | Red | 1  |
+| Arduino Pin | Bit  | Arduino Switch State | Lynx Pin | Colour |
+| :--- | :--- | :--------------- | ---- | :--- |
+|  8   |  0   |        1         | 3 | Violet |
+|  9   |  1   |        2         | 12 | Cyan |
+|  10  |  2   |        4         | 2 | Green |
+|  11  |  3   |        8         | 1  | Red |
 
 ## Micromanager configuration
 All control is provided with [Micro-Manager](https://micro-manager.org/) and [pymmcore-plus](https://pymmcore-plus.github.io/pymmcore-plus/) library with [pymmcore-gui](https://github.com/pymmcore-plus/pymmcore-gui) GUI.
@@ -151,9 +152,9 @@ All control is provided with [Micro-Manager](https://micro-manager.org/) and [py
 __Configuration__
 | Component    | Desctiption            | Vesrsion/link                           | Port    | Note                                 |
 | ------------ | ---------------------- | ------------------------------------------------------------ | ------- | ------------------------------------ |
-| MM Core | Micromanager version |  | - |  |
-| Frame        | Leica DMI series        | [Leica DMI](https://micro-manager.org/LeicaDMI)                                                           | ???     |                                      |
-| Camera       | Custom updated Basler device adapter | BaslerPylonModern | USB 3.0 | Pylon version >26.0, device adapter avaliable in `hardware/basler` |
-| Ligth engine | Laser control wtih TTL | [Arduino](https://micro-manager.org/Arduino)                 | ???     | Change ArduMM version in sketch to 2, sketch avaliable in `hardware/arduino` |
+| MM Core | MicroManager 2.0 | ≥2026.* | - |  |
+| Frame        | Leica DMI series        | [Leica DMI](https://micro-manager.org/LeicaDMI)                                                           | USB to Seiral adapter (RS232 to USB) |                                      |
+| Camera       | Custom updated Basler device adapter | BaslerPylonModern | USB 3.0 | Pylon version >26.0, device adapter avaliable in `hardware/firmware/basler` |
+| Ligth engine | Laser control wtih TTL | [Arduino](https://micro-manager.org/Arduino)                 | USB 2.0 (virtual COM) | Change ArduMM version in sketch to 2, sketch avaliable in `hardware/firmware/arduino` |
 # License 
 This open-source project is released under the CERN Open Hardware License. Our aims are to promote open scientific hardware development and to share our engineering solutions.
